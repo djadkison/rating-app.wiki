@@ -20,6 +20,14 @@ Breaking apart the setup makes the code super readable, and easy to refine with 
 
 **Example:**
 ```swift
+let exampleView = UIView()
+let exampleLabel = UILabel()
+
+override func viewDidLoad() {
+    super.viewDidLoad()
+    setup()
+}
+
 func setup() {
     setupExampleView()
     setupExampleLabel()
@@ -42,6 +50,14 @@ Separating the layout will allow you to focus on constraints and only constraint
 
 **Example:**
 ``` swift
+let exampleView = UIView()
+let exampleLabel = UILabel()
+
+override func viewDidLoad() {
+    super.viewDidLoad()
+    setup()
+}
+
 func setup() {
     setupExampleView()
     setupExampleLabel()
