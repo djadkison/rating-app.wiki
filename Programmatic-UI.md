@@ -6,6 +6,9 @@ There are three main paths you can take to build out the user interface in your 
 
 ### Step 1: Initialize 
 
+Initializing UI is simple, just name the variable and assign a class.
+
+**Example:**
 ```swift
 let exampleView = UIView()
 let exampleLabel = UILabel()
@@ -13,11 +16,13 @@ let exampleLabel = UILabel()
 
 ### Step 2: Setup
 
+Breaking apart the setup makes the code super readable, and easy to refine with updates.
+
+**Example:**
 ```swift
 func setup() {
     setupExampleView()
     setupExampleLabel()
-    layout()
 }
 
 func setupExampleView() {
@@ -33,8 +38,29 @@ func setupExampleLabel() {
 
 ### Step 3: Layout
 
+Separating the layout will allow you to focus on constraints and only constraints. Don't forget to use exampleView.`translatesAutoresizingMaskIntoConstraints = false` to use the constraints.
+
+**Example:**
 ``` swift
- func layout() {
+func setup() {
+    setupExampleView()
+    setupExampleLabel()
+    layout()
+}
+
+func setupExampleView() {
+    // TODO: Setup exampleView
+    exampleView.translatesAutoresizingMaskIntoConstraints = false
+    view.addSubview(exampleView)
+}
+
+func setupExampleLabel() {
+    // TODO: Setup exampleLabel
+    examplLabel.translatesAutoresizingMaskIntoConstraints = false
+    view.addSubview(exampleLabel)
+}
+
+func layout() {
     let constraints = [
         exampleView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
         exampleView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
